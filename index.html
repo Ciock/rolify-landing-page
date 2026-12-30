@@ -3,67 +3,212 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Rolify – Sound effects soundboard for D&amp;D and tabletop RPGs</title>
+  <title>Rolify: sound effects soundboard for D&amp;D and tabletop RPGs</title>
   <meta name="description" content="Bring your D&amp;D sessions to life with sound. Layer ambience, music and effects. Works offline. Free on iOS and Android.">
-  <meta name="theme-color" content="#121212">
+  <meta name="theme-color" content="#1db954">
   <link rel="canonical" href="https://rolify.download/">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/png" href="assets/icon-192.png">
-  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png?v=2">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rolify">
-  <meta property="og:title" content="Rolify – Bring your D&amp;D sessions to life with sound">
+  <meta property="og:title" content="Rolify: your tabletop soundtrack">
   <meta property="og:description" content="Layer ambience, music and effects. Works offline. Free on iOS and Android.">
   <meta property="og:url" content="https://rolify.download/">
-  <meta property="og:image" content="https://rolify.download/assets/og-image.png">
+  <meta property="og:image" content="https://rolify.download/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/main.js"></script>
+  <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script type="module" src="js/main.js?v=2"></script>
+  <script type="module" src="js/stage.js"></script>
 </head>
 <body>
-  <main class="hero">
-    <div class="hero__content">
-      <div class="brand">
-        <img class="brand__icon" src="assets/icon-192.png" alt="" width="56" height="56">
-        <span class="brand__name">Rolify</span>
-      </div>
+  <main>
+    <section class="hero">
+      <svg class="hero__art" aria-hidden="true"></svg>
 
-      <h1 class="headline">Bring your D&amp;D sessions to life with&nbsp;sound</h1>
-      <p class="subheadline">Layer ambience, music &amp; effects. Works offline.</p>
-
-      <div class="stores">
-        <a class="store store--ios" data-store="ios"
-           href="https://apps.apple.com/app/id1511308478?ct=reddit">
-          <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50">
+      <header class="bar">
+        <a class="brand" href="/" aria-label="Rolify">
+          <img src="assets/logo.svg" alt="" width="44" height="44">
+          <span>Rolify</span>
         </a>
-        <a class="store store--android" data-store="android"
-           href="https://play.google.com/store/apps/details?id=com.lucaoropallo.rolify&amp;referrer=utm_source%3Dreddit%26utm_medium%3Dpaid_social">
-          <img src="assets/google-play-badge.png" alt="Get it on Google Play" width="168" height="50">
-        </a>
+        <button class="listen" type="button" aria-pressed="false" hidden>
+          <span class="listen__icon" aria-hidden="true"></span>
+          <span class="listen__text">Hear a campfire in the rain</span>
+        </button>
+      </header>
+
+      <div class="hero__content">
+        <h1>Give your table a&nbsp;soundtrack</h1>
+        <p class="lead">Layer ambience, music and effects for D&amp;D and every other tabletop&nbsp;RPG.</p>
+        <div class="stores">
+          <a class="store" data-store="ios"
+             href="https://apps.apple.com/app/id1511308478?ct=reddit">
+            <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50">
+          </a>
+          <a class="store" data-store="android"
+             href="https://play.google.com/store/apps/details?id=com.lucaoropallo.rolify&amp;referrer=utm_source%3Dreddit%26utm_medium%3Dpaid_social">
+            <img src="assets/google-play-badge.png" alt="Get it on Google Play" width="168" height="50">
+          </a>
+        </div>
+        <p class="rating"><span aria-hidden="true">★★★★★</span> 4.8 on the App Store &amp; Google&nbsp;Play</p>
+        <div class="qr">
+          <img src="assets/qr.svg" alt="QR code to get Rolify" width="88" height="88">
+          <p>Scan to get Rolify<br>on your phone</p>
+        </div>
       </div>
+    </section>
 
-      <p class="rating"><span class="rating__stars" aria-hidden="true">★★★★★</span> 4.8 on the App Store &amp; Google Play</p>
-
-      <div class="qr">
-        <img src="assets/qr.svg" alt="" width="88" height="88">
-        <p>Scan to get Rolify<br>on your phone</p>
+    <section class="mixer" id="mixer">
+      <div class="mixer__intro">
+        <h2>Try a mix, right&nbsp;here</h2>
+        <p>Press a tile to play it, drag it sideways to set its volume. These four sounds are the Starter Pack, and it’s free in the app.</p>
       </div>
-    </div>
-
-    <div class="phone" aria-hidden="true">
-      <div class="phone__frame">
-        <img class="phone__screen" src="assets/screenshot.jpg" alt="" width="720" height="1565">
+      <div class="tiles">
+        <div class="tile" data-sound="ancient-ruins" data-volume="45" style="--tag: var(--music)">
+          <img class="tile__cover" src="assets/art/ancient-ruins.webp" alt="" width="600" height="600" loading="lazy">
+          <svg class="tile__wave" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <button class="tile__hit" type="button" aria-pressed="false" aria-label="Ancient Ruins"></button>
+          <span class="tile__percent" aria-hidden="true">45%</span>
+          <span class="tile__play" aria-hidden="true"></span>
+          <span class="tile__label" aria-hidden="true">
+            <b>Ancient Ruins</b>
+            <span class="tag">Music</span>
+            <i class="equaliser"><i></i><i></i><i></i></i>
+          </span>
+          <input class="tile__range" type="range" min="0" max="100" step="5" value="45" aria-label="Ancient Ruins volume">
+        </div>
+        <div class="tile" data-sound="fire-crackling" data-volume="65" style="--tag: var(--ambience)">
+          <img class="tile__cover" src="assets/art/fire-crackling.webp" alt="" width="600" height="600" loading="lazy">
+          <svg class="tile__wave" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <button class="tile__hit" type="button" aria-pressed="false" aria-label="Crackling Fire"></button>
+          <span class="tile__percent" aria-hidden="true">65%</span>
+          <span class="tile__play" aria-hidden="true"></span>
+          <span class="tile__label" aria-hidden="true">
+            <b>Crackling Fire</b>
+            <span class="tag">Ambience</span>
+            <i class="equaliser"><i></i><i></i><i></i></i>
+          </span>
+          <input class="tile__range" type="range" min="0" max="100" step="5" value="65" aria-label="Crackling Fire volume">
+        </div>
+        <div class="tile" data-sound="generic-dungeon" data-volume="35" style="--tag: var(--ambience)">
+          <img class="tile__cover" src="assets/art/generic-dungeon.webp" alt="" width="600" height="600" loading="lazy">
+          <svg class="tile__wave" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <button class="tile__hit" type="button" aria-pressed="false" aria-label="Generic Dungeon"></button>
+          <span class="tile__percent" aria-hidden="true">35%</span>
+          <span class="tile__play" aria-hidden="true"></span>
+          <span class="tile__label" aria-hidden="true">
+            <b>Generic Dungeon</b>
+            <span class="tag">Ambience</span>
+            <i class="equaliser"><i></i><i></i><i></i></i>
+          </span>
+          <input class="tile__range" type="range" min="0" max="100" step="5" value="35" aria-label="Generic Dungeon volume">
+        </div>
+        <div class="tile" data-sound="rain" data-volume="55" style="--tag: var(--ambience)">
+          <img class="tile__cover" src="assets/art/rain.webp" alt="" width="600" height="600" loading="lazy">
+          <svg class="tile__wave" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <button class="tile__hit" type="button" aria-pressed="false" aria-label="Rain"></button>
+          <span class="tile__percent" aria-hidden="true">55%</span>
+          <span class="tile__play" aria-hidden="true"></span>
+          <span class="tile__label" aria-hidden="true">
+            <b>Rain</b>
+            <span class="tag">Ambience</span>
+            <i class="equaliser"><i></i><i></i><i></i></i>
+          </span>
+          <input class="tile__range" type="range" min="0" max="100" step="5" value="55" aria-label="Rain volume">
+        </div>
       </div>
-    </div>
+      <div class="mix">
+        <div class="cover">
+          <svg class="cover__art" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        </div>
+        <h3>Every mix draws its own cover</h3>
+        <p class="mix__state" role="status">Play two or more sounds to see yours.</p>
+      </div>
+    </section>
 
-    <footer class="footer">
-      <a href="privacy.html">Privacy</a>
-      <a href="app-privacy.html">App privacy</a>
-    </footer>
+    <section class="scenes">
+      <div class="scenes__stage" aria-hidden="true">
+        <img class="scenes__now" src="assets/art/tavern.webp" alt="" loading="lazy">
+        <img class="scenes__next" src="assets/art/tavern.webp" alt="" loading="lazy">
+        <svg class="scenes__edge"></svg>
+      </div>
+      <div class="scenes__panel">
+        <h2>Change scene in one&nbsp;tap</h2>
+        <p>Plan the night as a run of moods. When the party moves on, one fades out while the next fades in.</p>
+        <ol class="moods">
+          <li><button class="mood" type="button" data-scene="tavern" aria-pressed="true">
+            <svg class="mood__wave" aria-hidden="true"></svg>
+            <img src="assets/art/tavern.webp" alt="" width="52" height="52" loading="lazy">
+            <span><b>The Drunken Griffin</b><small>A full tavern and a fire</small></span>
+          </button></li>
+          <li><button class="mood" type="button" data-scene="storm" aria-pressed="false">
+            <svg class="mood__wave" aria-hidden="true"></svg>
+            <img src="assets/art/storm.webp" alt="" width="52" height="52" loading="lazy">
+            <span><b>Storm on the road</b><small>Thunder, wind, mud</small></span>
+          </button></li>
+          <li><button class="mood" type="button" data-scene="ritual" aria-pressed="false">
+            <svg class="mood__wave" aria-hidden="true"></svg>
+            <img src="assets/art/ritual.webp" alt="" width="52" height="52" loading="lazy">
+            <span><b>Into the crypt</b><small>Voices where there should be none</small></span>
+          </button></li>
+          <li><button class="mood" type="button" data-scene="dragon" aria-pressed="false">
+            <svg class="mood__wave" aria-hidden="true"></svg>
+            <img src="assets/art/dragon.webp" alt="" width="52" height="52" loading="lazy">
+            <span><b>The dragon wakes</b><small>It heard you</small></span>
+          </button></li>
+          <li><button class="mood" type="button" data-scene="battle" aria-pressed="false">
+            <svg class="mood__wave" aria-hidden="true"></svg>
+            <img src="assets/art/battle.webp" alt="" width="52" height="52" loading="lazy">
+            <span><b>After the battle</b><small>Crows and smoke</small></span>
+          </button></li>
+        </ol>
+        <p class="note">Adventures are part of Rolify Pro.</p>
+      </div>
+    </section>
+
+    <section class="kit">
+      <div class="kit__phones">
+        <figure class="phone phone--back"><img src="assets/screens/library.webp" alt="The Rolify library, with playlists and a list of sounds" width="720" height="1564" loading="lazy"></figure>
+        <figure class="phone"><img src="assets/screens/playing.webp" alt="The Now Playing screen, with six sounds playing at different volumes" width="720" height="1564" loading="lazy"></figure>
+      </div>
+      <div class="kit__text">
+        <h2>Ready before your players&nbsp;are</h2>
+        <dl>
+          <div><dt>Bring your own sounds</dt><dd>Import audio files from your phone and mix them with ours. Rolify Pro removes the limit on how many you can add.</dd></div>
+          <div><dt>Works offline</dt><dd>Everything plays from your device, in a basement or at a crowded convention.</dd></div>
+          <div><dt>Keeps playing with the screen off</dt><dd>Put the phone down and run the game. The mix goes on in the background.</dd></div>
+          <div><dt>No ads, no account</dt><dd>Nothing cuts in while you’re telling the story.</dd></div>
+        </dl>
+        <p class="note">Screens shown with sounds from optional packs.</p>
+      </div>
+    </section>
+
+    <section class="closing">
+      <svg class="closing__art" aria-hidden="true"></svg>
+      <div class="closing__content">
+        <h2>Your next session starts with a&nbsp;sound</h2>
+        <div class="stores">
+          <a class="store" data-store="ios"
+             href="https://apps.apple.com/app/id1511308478?ct=reddit">
+            <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50">
+          </a>
+          <a class="store" data-store="android"
+             href="https://play.google.com/store/apps/details?id=com.lucaoropallo.rolify&amp;referrer=utm_source%3Dreddit%26utm_medium%3Dpaid_social">
+            <img src="assets/google-play-badge.png" alt="Get it on Google Play" width="168" height="50">
+          </a>
+        </div>
+        <footer class="footer">
+          <span>Rolify</span>
+          <a href="privacy.html">Privacy</a>
+          <a href="app-privacy.html">App privacy</a>
+        </footer>
+      </div>
+    </section>
   </main>
 
   <div class="consent" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
